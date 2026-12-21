@@ -1,0 +1,31 @@
+# Réglages publics. La source suivie, le scraper et les filtres sont dans la
+# configuration privée (secret GitHub PRIVATE_CONFIG, ou private.toml en local).
+
+[settings]
+# ── Récupération (payante au post renvoyé : ~0,002 $/post) ──
+# Une récupération par heure au maximum (24h/24).
+fetch_every_minutes = 50
+# Posts demandés à chaque récupération.
+max_posts_per_profile = 2
+# Si les 2 sont nouveaux (= il y en a peut-être d'autres) ou après >2 h sans
+# passage, on en redemande davantage, silencieusement.
+max_posts_catchup = 10
+
+# ── Envoi Telegram ──
+# Nombre max de posts envoyés par passage (le reste attend le passage suivant).
+max_send_per_run = 3
+# Les posts de plus de N heures encore en attente sont abandonnés.
+max_age_hours = 12
+# Entre ces heures (Paris), les messages arrivent sans son ni vibration.
+quiet_hours = [23, 7]
+
+# Au tout premier passage sur un nouveau profil, on n'envoie que les N
+# posts les plus récents (les autres sont marqués « déjà vus »).
+first_run_send = 2
+
+# Message Telegram quand la conso Apify du mois dépasse ce % du quota gratuit.
+budget_alert_percent = 80
+
+# Si la source renvoie 0 post plusieurs passages de suite, un seul message
+# d'avertissement (au plus 1 fois par 24 h).
+breakdown_after_empty_fetches = 6

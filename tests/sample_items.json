@@ -1,0 +1,55 @@
+[
+ {
+  "type": "post",
+  "id": "1000",
+  "content": "Gold vs equities: the ratio just hit a 20-year high.\n\nSource: Example Research",
+  "author": {
+   "name": "Jane Doe"
+  },
+  "query": {
+   "targetUrl": "https://example.com/in/jane-doe"
+  },
+  "postedAt": {
+   "timestamp": 1794700000000
+  },
+  "postImages": [
+   {
+    "url": "https://example.com/img/0.jpg"
+   }
+  ]
+ },
+ {
+  "type": "post",
+  "id": "1001",
+  "content": "Three charts to watch this week:\n\n1️⃣ Rates\n2️⃣ Dollar\n3️⃣ Oil\n\nSource: Example Data",
+  "author": {
+   "name": "Jane Doe"
+  },
+  "query": {
+   "targetUrl": "https://example.com/in/jane-doe"
+  },
+  "postedAt": {
+   "timestamp": 1794703600000
+  },
+  "postImages": [
+   {
+    "url": "https://example.com/img/1.jpg"
+   }
+  ]
+ },
+ {
+  "type": "post",
+  "id": "1002",
+  "content": "Thank you Example Media for sharing my interview on the outlook",
+  "author": {
+   "name": "Jane Doe"
+  },
+  "query": {
+   "targetUrl": "https://example.com/in/jane-doe"
+  },
+  "postedAt": {
+   "timestamp": 1794707200000
+  },
+  "postImages": []
+ }
+]

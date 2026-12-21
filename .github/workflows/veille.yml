@@ -1,0 +1,57 @@
+name: Digest
+
+on:
+  # Déclenché toutes les heures par un service externe (workflow_dispatch).
+  # Le planning GitHub n'est qu'un filet de sécurité.
+  schedule:
+    - cron: "40 * * * *"
+  workflow_dispatch:
+    inputs:
+      force:
+        description: "Forcer une récupération (ignore le délai d'1 h)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: digest
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - run: pip install -r requirements.txt
+
+      # L'état (posts déjà vus) est conservé dans le cache Actions, pas dans le repo.
+      - name: Restaurer l'état
+        uses: actions/cache/restore@v4
+        with:
+          path: state
+          key: state-${{ github.run_id }}
+          restore-keys: state-
+
+      - name: Passage
+        env:
+          APIFY_TOKEN: ${{ secrets.APIFY_TOKEN }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          PRIVATE_CONFIG: ${{ secrets.PRIVATE_CONFIG }}
+          TZ: Europe/Paris
+        run: python digest.py ${{ inputs.force && '--force-fetch' || '' }}
+
+      - name: Sauvegarder l'état
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: state
+          key: state-${{ github.run_id }}-${{ github.run_attempt }}
